@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Crimson Pro", serif;
+  --font-sans: "Inter", sans-serif;
+  --color-stoic-bg: #F9F9F9;
+  --color-stoic-card: #FFFFFF;
+  --color-stoic-black: #111111;
+  --color-stoic-gray: #8E8E93;
+  --color-stoic-border: #E5E5E5;
+}
+
+@layer base {
+  body {
+    @apply bg-stoic-bg text-stoic-black font-sans antialiased;
+  }
+  
+  h1, h2, h3 {
+    @apply font-serif lowercase tracking-tight;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+.stoic-card {
+  @apply bg-stoic-card rounded-[32px] shadow-sm border border-stoic-border overflow-hidden;
+}
+
+.stoic-button-pill {
+  @apply px-8 py-3 rounded-full bg-stoic-black text-white font-medium hover:opacity-90 transition-all active:scale-95;
+}
+
+.stoic-button-outline {
+  @apply px-8 py-3 rounded-full border border-stoic-black text-stoic-black font-medium hover:bg-stoic-black hover:text-white transition-all;
+}
+
+.nav-item {
+  @apply flex flex-col items-center gap-1 text-[10px] font-medium text-stoic-gray transition-colors;
+}
+
+.nav-item.active {
+  @apply text-stoic-black;
+}
+
+.nav-icon-bg {
+  @apply w-12 h-8 flex items-center justify-center rounded-full transition-colors;
+}
+
+.nav-item.active .nav-icon-bg {
+  @apply bg-stoic-border;
+}
